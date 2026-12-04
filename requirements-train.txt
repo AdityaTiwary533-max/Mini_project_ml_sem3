@@ -1,0 +1,7 @@
+# Training, dataset download, model comparison, and test dependencies
+-r requirements.txt
+xgboost>=2.0
+tensorflow-cpu>=2.16  # Training-only: used once in data/download_data.py to export Fashion-MNIST
+keras>=3.0
+huggingface_hub>=0.23
+pytest>=8.0

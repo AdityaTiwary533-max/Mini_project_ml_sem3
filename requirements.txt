@@ -1,0 +1,16 @@
+# Deployment dependencies (no TensorFlow/Keras; pinned for joblib compatibility)
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+streamlit>=1.40
+opencv-python-headless>=4.8
+pillow>=10.0
+pulp>=2.7,<4.0
+scipy>=1.11
+matplotlib>=3.7
+seaborn>=0.12
+plotly>=5.18
+requests>=2.31
+python-dotenv>=1.0

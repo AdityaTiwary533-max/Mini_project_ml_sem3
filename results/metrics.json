@@ -1,0 +1,280 @@
+{
+  "match_model": {
+    "dataset": "Polyvore Subset (7501 items, 2689 outfits)",
+    "use_cnn": false,
+    "k": 5,
+    "ranking_candidates_per_query": 20,
+    "ranking_queries_val": 400,
+    "ranking_queries_test": 600,
+    "split_sizes": {
+      "train": 15975,
+      "val": 3618,
+      "test": 3462
+    },
+    "selected_model": "LightGBM",
+    "model_size_mb": 0.304,
+    "note": "Pair compatibility AUC (~0.60) reflects the expressive ceiling of handcrafted global color/edge features alone without deep CNN embeddings (USE_CNN=False is left as future scope). Even with moderate visual AUC, combining it with weather rules, formality, and user ratings gives practical top-3 outfits.",
+    "comparison": {
+      "LightGBM": {
+        "val": {
+          "auc": 0.6106,
+          "balanced_accuracy": 0.5802,
+          "f1": 0.4397,
+          "hits_at_k": 0.45,
+          "recall_at_k": 0.45,
+          "mrr": 0.3124,
+          "map": 0.3124
+        },
+        "test": {
+          "auc": 0.6028,
+          "balanced_accuracy": 0.581,
+          "f1": 0.4456,
+          "hits_at_k": 0.3967,
+          "recall_at_k": 0.3967,
+          "mrr": 0.2687,
+          "map": 0.2687
+        }
+      },
+      "XGBoost": {
+        "val": {
+          "auc": 0.6056,
+          "balanced_accuracy": 0.5806,
+          "f1": 0.4456,
+          "hits_at_k": 0.46,
+          "recall_at_k": 0.46,
+          "mrr": 0.3242,
+          "map": 0.3242
+        },
+        "test": {
+          "auc": 0.6046,
+          "balanced_accuracy": 0.5752,
+          "f1": 0.4402,
+          "hits_at_k": 0.3983,
+          "recall_at_k": 0.3983,
+          "mrr": 0.2748,
+          "map": 0.2748
+        }
+      },
+      "LogisticRegression": {
+        "val": {
+          "auc": 0.5996,
+          "balanced_accuracy": 0.5891,
+          "f1": 0.4754,
+          "hits_at_k": 0.4225,
+          "recall_at_k": 0.4225,
+          "mrr": 0.3193,
+          "map": 0.3193
+        },
+        "test": {
+          "auc": 0.6001,
+          "balanced_accuracy": 0.5799,
+          "f1": 0.4672,
+          "hits_at_k": 0.385,
+          "recall_at_k": 0.385,
+          "mrr": 0.26,
+          "map": 0.26
+        }
+      },
+      "RandomBaseline": {
+        "val": {
+          "auc": 0.5053,
+          "balanced_accuracy": 0.4948,
+          "f1": 0.3975,
+          "hits_at_k": 0.26,
+          "recall_at_k": 0.26,
+          "mrr": 0.1797,
+          "map": 0.1797
+        },
+        "test": {
+          "auc": 0.4804,
+          "balanced_accuracy": 0.4855,
+          "f1": 0.3823,
+          "hits_at_k": 0.2617,
+          "recall_at_k": 0.2617,
+          "mrr": 0.1713,
+          "map": 0.1713
+        }
+      },
+      "MajorityBaseline": {
+        "val": {
+          "auc": 0.5,
+          "balanced_accuracy": 0.5,
+          "f1": 0.0,
+          "hits_at_k": 0.23,
+          "recall_at_k": 0.23,
+          "mrr": 0.1706,
+          "map": 0.1706
+        },
+        "test": {
+          "auc": 0.5,
+          "balanced_accuracy": 0.5,
+          "f1": 0.0,
+          "hits_at_k": 0.23,
+          "recall_at_k": 0.23,
+          "mrr": 0.1712,
+          "map": 0.1712
+        }
+      }
+    }
+  },
+  "classifier": {
+    "dataset": "Fashion-MNIST (10 classes -> 4 types, Bag dropped)",
+    "split_sizes": {
+      "train": 45900,
+      "val": 8100,
+      "test": 9000
+    },
+    "selected_model": "RandomForest",
+    "model_size_mb": 4.5,
+    "comparison": {
+      "LogisticRegression": {
+        "val": {
+          "accuracy": 0.9326,
+          "macro_f1": 0.9043,
+          "per_class_f1": {
+            "top": 0.9263,
+            "bottom": 0.9617,
+            "footwear": 0.9976,
+            "jacket": 0.7315
+          },
+          "confusion_matrix": [
+            [
+              3342,
+              28,
+              6,
+              224
+            ],
+            [
+              29,
+              866,
+              0,
+              5
+            ],
+            [
+              3,
+              2,
+              2695,
+              0
+            ],
+            [
+              242,
+              5,
+              2,
+              651
+            ]
+          ]
+        },
+        "test": {
+          "accuracy": 0.9316,
+          "macro_f1": 0.9021,
+          "per_class_f1": {
+            "top": 0.9245,
+            "bottom": 0.9559,
+            "footwear": 0.9987,
+            "jacket": 0.7292
+          },
+          "confusion_matrix": [
+            [
+              3723,
+              38,
+              4,
+              235
+            ],
+            [
+              42,
+              954,
+              0,
+              4
+            ],
+            [
+              4,
+              0,
+              2996,
+              0
+            ],
+            [
+              285,
+              4,
+              0,
+              711
+            ]
+          ]
+        }
+      },
+      "RandomForest": {
+        "val": {
+          "accuracy": 0.9458,
+          "macro_f1": 0.9199,
+          "per_class_f1": {
+            "top": 0.9406,
+            "bottom": 0.9767,
+            "footwear": 0.9991,
+            "jacket": 0.7632
+          },
+          "confusion_matrix": [
+            [
+              3469,
+              1,
+              1,
+              129
+            ],
+            [
+              39,
+              861,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              2696,
+              0
+            ],
+            [
+              264,
+              1,
+              0,
+              635
+            ]
+          ]
+        },
+        "test": {
+          "accuracy": 0.9429,
+          "macro_f1": 0.9153,
+          "per_class_f1": {
+            "top": 0.9377,
+            "bottom": 0.9713,
+            "footwear": 0.9988,
+            "jacket": 0.7534
+          },
+          "confusion_matrix": [
+            [
+              3852,
+              2,
+              3,
+              143
+            ],
+            [
+              52,
+              946,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              2996,
+              0
+            ],
+            [
+              308,
+              0,
+              0,
+              692
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

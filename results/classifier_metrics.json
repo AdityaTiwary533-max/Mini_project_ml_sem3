@@ -1,0 +1,160 @@
+{
+  "dataset": "Fashion-MNIST (10 classes -> 4 types, Bag dropped)",
+  "split_sizes": {
+    "train": 45900,
+    "val": 8100,
+    "test": 9000
+  },
+  "selected_model": "RandomForest",
+  "model_size_mb": 4.5,
+  "comparison": {
+    "LogisticRegression": {
+      "val": {
+        "accuracy": 0.9326,
+        "macro_f1": 0.9043,
+        "per_class_f1": {
+          "top": 0.9263,
+          "bottom": 0.9617,
+          "footwear": 0.9976,
+          "jacket": 0.7315
+        },
+        "confusion_matrix": [
+          [
+            3342,
+            28,
+            6,
+            224
+          ],
+          [
+            29,
+            866,
+            0,
+            5
+          ],
+          [
+            3,
+            2,
+            2695,
+            0
+          ],
+          [
+            242,
+            5,
+            2,
+            651
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9316,
+        "macro_f1": 0.9021,
+        "per_class_f1": {
+          "top": 0.9245,
+          "bottom": 0.9559,
+          "footwear": 0.9987,
+          "jacket": 0.7292
+        },
+        "confusion_matrix": [
+          [
+            3723,
+            38,
+            4,
+            235
+          ],
+          [
+            42,
+            954,
+            0,
+            4
+          ],
+          [
+            4,
+            0,
+            2996,
+            0
+          ],
+          [
+            285,
+            4,
+            0,
+            711
+          ]
+        ]
+      }
+    },
+    "RandomForest": {
+      "val": {
+        "accuracy": 0.9458,
+        "macro_f1": 0.9199,
+        "per_class_f1": {
+          "top": 0.9406,
+          "bottom": 0.9767,
+          "footwear": 0.9991,
+          "jacket": 0.7632
+        },
+        "confusion_matrix": [
+          [
+            3469,
+            1,
+            1,
+            129
+          ],
+          [
+            39,
+            861,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            2696,
+            0
+          ],
+          [
+            264,
+            1,
+            0,
+            635
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9429,
+        "macro_f1": 0.9153,
+        "per_class_f1": {
+          "top": 0.9377,
+          "bottom": 0.9713,
+          "footwear": 0.9988,
+          "jacket": 0.7534
+        },
+        "confusion_matrix": [
+          [
+            3852,
+            2,
+            3,
+            143
+          ],
+          [
+            52,
+            946,
+            0,
+            2
+          ],
+          [
+            4,
+            0,
+            2996,
+            0
+          ],
+          [
+            308,
+            0,
+            0,
+            692
+          ]
+        ]
+      }
+    }
+  }
+}

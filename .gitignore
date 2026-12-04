@@ -1,8 +1,30 @@
+# Secrets and environment variables
 .env
+credentials.json
+token.json
+
+# Virtual environments and Python cache
+.venv/
+venv/
 __pycache__/
-*.pyc
-*.db
-*.sqlite
-*.sqlite3
-cloth_image/
-data/
+*.py[cod]
+.pytest_cache/
+
+# Raw and downloaded datasets (re-created via data/download_data.py)
+data/fashion_mnist.npz
+data/polyvore_subset/
+data/polyvore_raw/
+data/deepfashion/
+
+# Local app database, uploaded photos, weather cache, and logs
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/wardrobe_images/
+data/weather_cache.json
+logs/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
