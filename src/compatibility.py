@@ -16,7 +16,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, f1_score, roc_auc_score, roc_curve
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from xgboost import XGBClassifier
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -518,7 +517,18 @@ def train_and_compare_match_models(
             random_state=RANDOM_SEED,
             verbose=-1,
         ),
-        "XGBoost": XGBClassifier(
+        "LogisticRegression": make_pipeline(
+            StandardScaler(),
+            LogisticRegression(max_iter=1000, class_weight="balanced", random_state=RANDOM_SEED),
+        ),
+        "RandomBaseline": DummyClassifier(strategy="uniform", random_state=RANDOM_SEED),
+        "MajorityBaseline": DummyClassifier(strategy="most_frequent"),
+    }
+
+    try:
+        from xgboost import XGBClassifier
+
+        models["XGBoost"] = XGBClassifier(
             n_estimators=220,
             learning_rate=0.05,
             max_depth=5,
@@ -528,14 +538,9 @@ def train_and_compare_match_models(
             eval_metric="logloss",
             random_state=RANDOM_SEED,
             n_jobs=-1,
-        ),
-        "LogisticRegression": make_pipeline(
-            StandardScaler(),
-            LogisticRegression(max_iter=1000, class_weight="balanced", random_state=RANDOM_SEED),
-        ),
-        "RandomBaseline": DummyClassifier(strategy="uniform", random_state=RANDOM_SEED),
-        "MajorityBaseline": DummyClassifier(strategy="most_frequent"),
-    }
+        )
+    except ImportError:
+        pass
 
     comparison = {}
     roc_curves = {}
