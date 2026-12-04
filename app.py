@@ -23,7 +23,6 @@ from config.settings import (
     get_secret,
 )
 from src import db
-from src.calendar_client import fetch_today_calendar_event
 from src.classifier import load_type_classifier, predict_clothing_type
 from src.compatibility import (
     build_cached_pair_scorer,
@@ -571,19 +570,8 @@ def page_get_outfit(match_clf) -> None:
                 live_weather = _get_live_weather_cached(clean_city, api_key)
 
         with col2:
-            default_event_idx = 0
-            if "calendar_event" in st.session_state and st.session_state["calendar_event"] in EVENTS:
-                default_event_idx = EVENTS.index(st.session_state["calendar_event"])
-            event = st.selectbox("Today's Event / Occasion", EVENTS, index=default_event_idx)
-
-            if st.button("Check Google Calendar (Optional)"):
-                cal = fetch_today_calendar_event()
-                if cal["available"] and cal["mapped_event"]:
-                    st.session_state["calendar_event"] = cal["mapped_event"]
-                    st.success(f"{cal['message']} -> mapped to '{cal['mapped_event']}'")
-                    st.rerun()
-                else:
-                    st.info(cal["message"])
+            event = st.selectbox("Today's Event / Occasion", EVENTS, index=0)
+            st.caption("Select your occasion to tailor outfit formality and fabric matching.")
 
         if live_weather and not manual_override:
             _render_weather_card(live_weather)
